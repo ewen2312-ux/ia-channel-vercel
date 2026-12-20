@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Tarifs – {{ site_name }}{% endblock %}
+{% block content %}
+<section class="page-head"><div class="eyebrow">NOS OFFRES</div><h1>Des tarifs <span>simples.</span></h1><p>Choisis la durée d'accès qui te convient.</p></section>
+<div class="pricing-grid">
+  <article class="panel price-card"><h2>Mensuel</h2><div class="price">5 € <small>/ mois</small></div><p>Accès pendant 30 jours.</p><a class="button secondary" href="{{ url_for('contact') }}">Nous contacter</a></article>
+  <article class="panel price-card highlighted"><div class="tag">POPULAIRE</div><h2>Trimestriel</h2><div class="price">13 € <small>/ 3 mois</small></div><p>Accès pendant 90 jours.</p><a class="button primary" href="{{ url_for('contact') }}">Nous contacter</a></article>
+  <article class="panel price-card"><h2>À vie</h2><div class="price">20 € <small>/ paiement unique</small></div><p>Accès sans date d'expiration prévue.</p><a class="button secondary" href="{{ url_for('contact') }}">Nous contacter</a></article>
+</div>
+{% endblock %}

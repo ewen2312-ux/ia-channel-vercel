@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Administration – Connexion{% endblock %}
+{% block content %}<section class="narrow"><div class="eyebrow">ZONE PRIVÉE</div><h1>Administration <span>sécurisée.</span></h1>
+<form method="post" class="panel form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Identifiant</label><input name="username" required autocomplete="username"><label>Mot de passe</label><input type="password" name="password" required autocomplete="current-password">{% if error %}<p class="error">{{ error }}</p>{% endif %}<button class="button primary full">Se connecter</button></form></section>{% endblock %}

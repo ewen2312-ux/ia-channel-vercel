@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block title %}Administration – {{ site_name }}{% endblock %}
+{% block content %}
+<div class="admin-heading"><div><div class="eyebrow">ESPACE PRIVÉ</div><h1>Gestion des <span>licences.</span></h1></div><a class="button secondary" href="{{ url_for('admin_logout') }}">Déconnexion</a></div>
+<section class="stats">
+  <div class="panel stat"><small>Total licences</small><strong>{{ counts.total }}</strong></div><div class="panel stat"><small>Actives</small><strong>{{ counts.active }}</strong></div><div class="panel stat"><small>Expirées</small><strong>{{ counts.expired }}</strong></div><div class="panel stat"><small>Suspendues</small><strong>{{ counts.suspended }}</strong></div>
+</section>
+<section class="panel form-section"><h2>Créer une licence</h2><p class="muted">Chaque licence reçoit sa propre clé API, chiffrée dans la base de données.</p>
+<form method="post" action="{{ url_for('create_license') }}" class="create-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div><label>Clé API OpenRouter</label><input name="api_key" type="password" placeholder="sk-or-..." required autocomplete="off"></div>
+<div><label>Durée</label><select name="months"><option value="1">1 mois</option><option value="3">3 mois</option><option value="6">6 mois</option><option value="12">12 mois</option><option value="0">À vie</option></select></div>
+<div><label>Note (facultatif)</label><input name="note" maxlength="120" placeholder="Client / commande"></div>
+<button class="button primary">Créer la licence</button>
+</form></section>
+<section class="panel table-panel"><div class="table-head"><div><h2>Toutes les licences</h2><p class="muted">Les clés API sont visibles uniquement dans cet espace administrateur protégé.</p></div><form method="get" class="search"><input name="q" value="{{ search }}" placeholder="Rechercher un code"><button class="button secondary">Rechercher</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Clé API OpenRouter</th><th>Création</th><th>Durée / expiration</th><th>État</th><th>Note</th><th>Actions</th></tr></thead><tbody>
+{% for item in licenses %}
+<tr><td data-label="Code" class="code">{{ item.code }}</td><td data-label="Clé API"><div class="api-key-tools"><input class="api-key-field" type="password" readonly value="{{ decrypt_api_key(item) }}" aria-label="Clé API de {{ item.code }}"><button type="button" class="mini" onclick="toggleKey(this)">Afficher</button><button type="button" class="mini" onclick="copyKey(this)">Copier</button></div></td><td data-label="Création">{{ item.created_at.strftime('%d/%m/%Y') }}</td><td data-label="Durée / expiration">{% if (item.expires_at - item.created_at).days > 10000 %}À vie{% else %}{{ item.expires_at.strftime('%d/%m/%Y') }}{% endif %}</td><td data-label="État"><span class="status {{ item.effective_status }}">{{ item.effective_status }}</span></td><td data-label="Note">{{ item.note or '—' }}</td><td data-label="Actions"><div class="actions">
+<form method="post" action="{{ url_for('extend_license', license_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="months"><option value="1">+1 mois</option><option value="3">+3 mois</option><option value="6">+6 mois</option><option value="12">+12 mois</option></select><button class="mini">Prolonger</button></form>
+<form method="post" action="{{ url_for('toggle_license', license_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="mini">{{ 'Réactiver' if item.status == 'suspended' else 'Suspendre' }}</button></form>
+<form method="post" action="{{ url_for('delete_license', license_id=item.id) }}" onsubmit="return confirm('Supprimer définitivement cette licence ?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="mini danger">Supprimer</button></form>
+</div></td></tr>
+{% else %}<tr><td colspan="7" class="muted">Aucune licence trouvée.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<script>
+function toggleKey(button) {
+  const field = button.parentElement.querySelector('.api-key-field');
+  const visible = field.type === 'text';
+  field.type = visible ? 'password' : 'text';
+  button.textContent = visible ? 'Afficher' : 'Masquer';
+}
+async function copyKey(button) {
+  const field = button.parentElement.querySelector('.api-key-field');
+  try { await navigator.clipboard.writeText(field.value); button.textContent = 'Copié !'; setTimeout(() => button.textContent = 'Copier', 1400); }
+  catch (e) { field.type = 'text'; field.select(); document.execCommand('copy'); button.textContent = 'Copié !'; }
+}
+</script>
+{% endblock %}

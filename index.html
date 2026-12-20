@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Accueil – {{ site_name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">VOTRE ASSISTANT IA</div>
+  <h1>Une IA à portée de <span>code.</span></h1>
+  <p>Accédez à votre assistant depuis votre iPad grâce à votre code d'activation personnel.</p>
+  <div class="hero-actions"><a class="button primary" href="{{ url_for('verify_license') }}">Vérifier mon abonnement</a><a class="button secondary" href="{{ url_for('pricing') }}">Voir les tarifs</a></div>
+</section>
+<section class="feature-grid">
+  <article class="panel"><div class="feature-icon">⌁</div><h3>Accès personnel</h3><p>Un code unique associé à votre licence.</p></article>
+  <article class="panel"><div class="feature-icon">◷</div><h3>Durée transparente</h3><p>Consultez la date d'expiration de votre accès.</p></article>
+  <article class="panel"><div class="feature-icon">⬡</div><h3>Accès sécurisé</h3><p>Vos codes sont vérifiés par le serveur.</p></article>
+</section>
+{% endblock %}

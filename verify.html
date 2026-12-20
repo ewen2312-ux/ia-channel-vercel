@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Vérifier un code – {{ site_name }}{% endblock %}
+{% block content %}
+<section class="narrow">
+  <div class="eyebrow">ESPACE CLIENT</div><h1>Vérifier mon <span>abonnement.</span></h1>
+  <p class="muted">Saisis ton code pour consulter l'état et la durée restante de ta licence.</p>
+  <form method="post" class="panel form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Code d'accès</label><input name="code" placeholder="SC-XXXX-XXXX" maxlength="32" required autocomplete="off">
+    <button class="button primary full" type="submit">Vérifier mon code</button>
+  </form>
+  {% if result %}
+    <div class="panel result">
+    {% if result.status == 'active' %}
+      <div class="status active">● Abonnement actif</div><h2>{{ result.days }} jours et {{ result.hours }} heures restants</h2><p>Expiration : {{ result.expires }}</p>
+    {% elif result.status == 'expired' %}
+      <div class="status expired">● Abonnement expiré</div><p>Cette licence a expiré le {{ result.expires }}.</p>
+    {% elif result.status == 'suspended' %}
+      <div class="status suspended">● Abonnement suspendu</div><p>Contacte le support pour obtenir de l'aide.</p>
+    {% else %}
+      <div class="status expired">Code introuvable</div><p>Vérifie le code saisi ou contacte le support.</p>
+    {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

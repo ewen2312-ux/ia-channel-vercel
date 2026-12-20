@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Contact – {{ site_name }}{% endblock
+%} {% block content %}
+<section class="page-head">
+  <div class="eyebrow">BESOIN D'AIDE ?</div>
+  <h1>Restons en <span>contact.</span></h1>
+  <p>Pour une question sur les offres ou l'activation, contacte-nous :</p>
+</section>
+<div class="panel contact-card">
+  <h2>Nous contacter</h2>
+  <p>
+    <strong>E-mail :</strong>
+    <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+  </p>
+  <p><strong>Snapchat :</strong> {{ contact_snap }}</p>
+  <p class="muted"></p>
+</div>
+{% endblock %}

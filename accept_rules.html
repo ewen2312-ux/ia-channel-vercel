@@ -1,0 +1,93 @@
+{% extends "base.html" %} {% block title %}Conditions d'utilisation – IA
+Channel{% endblock %} {% block content %}
+<div class="container">
+  <div class="rules-card">
+    <h1>⚠️ Avant d'utiliser IA Channel</h1>
+
+    <p>
+      Merci de lire attentivement les règles suivantes avant d'accéder à notre
+      intelligence artificielle.
+    </p>
+
+    <h2>📚 Utilisation responsable</h2>
+    <p>
+      IA Channel est un outil destiné à aider les utilisateurs à apprendre,
+      comprendre et effectuer des recherches.
+    </p>
+
+    <h2>🚫 Triche scolaire</h2>
+    <p>
+      L'utilisation de IA Channel pour tricher pendant un contrôle, un examen ou
+      une évaluation scolaire est déconseillée. Chaque utilisateur doit
+      respecter le règlement de son établissement.
+    </p>
+
+    <h2>⚖️ Responsabilité</h2>
+    <p>
+      L'utilisateur est responsable de son utilisation du service. IA Channel ne
+      cautionne pas les usages frauduleux ou contraires aux règles de
+      l'établissement.
+    </p>
+    <p>
+      IA Channel ne peut pas exclure les responsabilités qui lui incombent
+      légalement.
+    </p>
+
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <label class="accept-label">
+        <input type="checkbox" name="accept_rules" value="yes" required />
+        J'ai lu et j'accepte les conditions d'utilisation et les règles de IA
+        Channel.
+      </label>
+
+      <button type="submit">Accepter et accéder au site</button>
+    </form>
+  </div>
+</div>
+
+<style>
+  .rules-card {
+    max-width: 750px;
+    margin: 45px auto;
+    padding: 30px;
+    background: #101020;
+    color: white;
+    border: 1px solid #783cff;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #783cff33;
+  }
+
+  .rules-card h1 {
+    color: #b46aff;
+    text-align: center;
+  }
+
+  .rules-card h2 {
+    color: #54baff;
+    margin-top: 25px;
+  }
+
+  .rules-card p {
+    line-height: 1.7;
+    color: #ddd;
+  }
+
+  .accept-label {
+    display: block;
+    margin: 25px 0;
+    line-height: 1.6;
+  }
+
+  .rules-card button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #922cff, #087cff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+{% endblock %}
